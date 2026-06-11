@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Priya's Space  ʕ•́ᴥ•̀ʔっ</span></title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Biscuit&display=swap');
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        font-family: 'Nunito', sans-serif;
+        background-color: #fff0f5;
+        color: #4a2040;
+      }
+
+      nav {
+        background-color: #f9a8c9;
+        padding: 16px 32px;
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #4a2040;
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      nav a:hover { color: #c2185b; }
+
+      nav .site-title {
+        font-size: 20px;
+        margin-right: auto;
+        font-family: 'Biscuit', cursive;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 8px;
+        color: #c2185b;
+        font-family: 'Biscuit', cursive;
+      }
+
+      p { font-size: 16px; line-height: 1.6; color: #7a4060; }
+
+      .petal {
+        position: fixed;
+        top: -20px;
+        border-radius: 150% 0 150% 0;
+        opacity: 0.7;
+        animation: fall linear infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <span class="site-title">🌸 Priya's Space ≧◉◡◉≦</span>
+      <a href="#">Movies</a>
+      <a href="#">TV Shows</a>
+      <a href="#">Anime</a>
+      <a href="#">Books</a>
+      <a href="#">Blog</a>
+      <a href="#">Projects</a>
+      <a href="#">Research</a>
+    </nav>
+
+    <main>
+      <h1>Priya's Space ✨</h1>
+      <p>My personal space for tracking movies, shows, anime, books and more.</p>
+      <img src="bear.gif" alt="Rilakkuma" style="width: 180px; margin-top: 20px;" />
+    </main>
+
+    <script>
+      const colours = ['#f9a8c9', '#f4c2d8', '#ffb7c5', '#e991b8', '#ffd6e7'];
+      for (let i = 0; i < 30; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const size = Math.random() * 14 + 8;
+        petal.style.cssText = `
+          left: ${Math.random() * 100}vw;
+          width: ${size}px;
+          height: ${size}px;
+          background: ${colours[Math.floor(Math.random() * colours.length)]};
+          animation-duration: ${Math.random() * 6 + 5}s;
+          animation-delay: ${Math.random() * 8}s;
+        `;
+        document.body.appendChild(petal);
+      }
+    </script>
+
+  </body>
+</html>
